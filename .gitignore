@@ -1,0 +1,14 @@
+# Downloaded installers — this repo never ships or fetches them
+*.zip
+DaVinci_Resolve_*_Linux.zip
+*.run
+
+# makepkg / build artifacts
+pkg/
+src/
+*.pkg.tar.*
+*.tar.zst
+*.deb
+
+# misc
+.DS_Store

@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = davinci-resolve-studio
+
+[Action]
+Description = Re-applying DaVinci Resolve license patch...
+When = PostTransaction
+Exec = /bin/sh -c 'test -x /usr/local/bin/davinci-resolve-patch && /usr/local/bin/davinci-resolve-patch --quiet || true'
