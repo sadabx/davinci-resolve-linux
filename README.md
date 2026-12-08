@@ -76,6 +76,7 @@ If the download link reports *"This URL is invalid or has expired"*, go back to 
 
 ```
 davinci-resolve-linux/
+├── bootstrap.sh                      # curl one-liner bootstrapper
 ├── setup.sh                          # main installer (multi-distro)
 ├── scripts/
 │   ├── patch-resolve.sh              # idempotent patch + license writer (installed to /usr/local/bin)
@@ -95,8 +96,19 @@ davinci-resolve-linux/
 
 ## Quick start
 
+### One-line `curl` shortcut
 ```bash
-git clone <your-repo-url> davinci-resolve-linux
+curl -fsSL https://raw.githubusercontent.com/sadabx/davinci-resolve-linux/main/bootstrap.sh | bash
+```
+
+Pass any flags after `bash -s --`:
+```bash
+curl -fsSL https://raw.githubusercontent.com/sadabx/davinci-resolve-linux/main/bootstrap.sh | bash -s -- --with-audio-helper
+```
+
+### Or clone manually
+```bash
+git clone https://github.com/sadabx/davinci-resolve-linux.git
 cd davinci-resolve-linux
 chmod +x setup.sh scripts/*.sh
 
