@@ -83,6 +83,7 @@ davinci-resolve-linux/
 │   └── resolve-audio-fix.sh          # AAC -> PCM lossless remux helper
 ├── hooks/
 │   └── davinci-resolve-patch.hook    # pacman hook (Arch only; installed with --patch-hook)
+├── LICENSE
 ├── README.md
 └── .gitignore
 ```
@@ -149,6 +150,7 @@ Typical combinations:
 ## Per-distro notes
 
 ### Arch
+- Run `./setup.sh` as your **normal user** (not `root` / `sudo`), since `makepkg` refuses to run as root.
 - Installs `base-devel`, builds the AUR package `davinci-resolve-studio` with `makepkg`.
 - `--patch-hook` installs a **pacman hook** that re-applies the patch after upgrades.
 
@@ -264,9 +266,6 @@ Resolve on Linux does **not** decode AAC audio in `.mp4`/`.mov` — imported cli
 
 ```bash
 cd davinci-resolve-linux
-git init
-git add .
-git commit -m "DaVinci Resolve setup for Linux (multi-distro; optional patch layer)"
 git branch -M main
 git remote add origin git@github.com:<you>/davinci-resolve-linux.git
 git push -u origin main
@@ -290,6 +289,6 @@ The included `.gitignore` keeps `*.zip` out of the repo — the installer archiv
 | `.run` installer opens a GUI / asks for EULA | The script tries silent flags first; if it can't, accept once in the window — everything else is already automated |
 | `No known patch signature found` | Resolve version unsupported — verify with `--force`, or wait for a pattern update |
 | Patch lost after reinstall | No hook on non-Arch — re-run `sudo ./setup.sh --patch-only` |
-| App crashes on launch under Wayland | Re-run with `--patch-only --patch` or check `~/.local/share/applications/DaVinciResolve.desktop` |
+| App crashes on launch under Wayland | Re-run `./setup.sh --skip-deps --skip-gpu --skip-build` or launch with `env QT_QPA_PLATFORM=xcb GDK_BACKEND=x11 /opt/resolve/bin/resolve` |
 | `clinfo` shows no devices | Install the right compute driver (`--gpu nvidia|amd|intel`) |
 | Imported clips have no audio | Run `resolve-audio-fix.sh` (AAC → PCM) |
